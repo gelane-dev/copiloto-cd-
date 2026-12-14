@@ -26,3 +26,5 @@ services:
         value: "8"
       - key: LIMITE_GERAL_MIN
         value: "120"
+      - key: AQUECER          # deixa prontos os textos da IA da tela inicial ao subir
+        value: "1"

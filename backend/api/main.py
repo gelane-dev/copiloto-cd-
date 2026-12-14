@@ -7,6 +7,8 @@ Produção:   uvicorn api.main:app --host 0.0.0.0 --port $PORT   (Render, ver re
 from __future__ import annotations
 
 import logging
+import threading
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -27,11 +29,38 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("copiloto.api")
 
 
+INTERVALO_AQUECER_S = 30 * 60
+
+
+def _aquecer_sempre(servico: Servico, parar: threading.Event) -> None:
+    """Na subida e a cada 30 min: deixa prontos os textos da tela inicial e as perguntas sugeridas.
+    Se os dados não mudaram, tudo já está no cache e nenhuma chamada à IA é feita."""
+    while not parar.is_set():
+        try:
+            n = servico.aquecer()
+            log.info("aquecimento: %d texto(s) prontos", n)
+        except Exception as e:  # noqa: BLE001
+            log.warning("aquecimento falhou: %s", type(e).__name__)
+        parar.wait(INTERVALO_AQUECER_S)
+
+
 def criar_app(config: Config | None = None, fonte: FonteDados | None = None, ia: GerenteIA | None = None) -> FastAPI:
     cfg = config or Config.do_ambiente()
     fonte = fonte or (FontePostgres(cfg.database_url) if cfg.database_url else FonteExemplo())
 
+    @asynccontextmanager
+    async def ciclo(app_: FastAPI):
+        if cfg.aquecer:
+            parar = threading.Event()
+            threading.Thread(target=_aquecer_sempre, args=(app_.state.servico, parar), daemon=True,
+                             name="aquecimento").start()
+            yield
+            parar.set()
+        else:
+            yield
+
     app = FastAPI(
+        lifespan=ciclo,
         title="Copiloto do CD — API",
         version="2.0.0",
         # Documentação interativa só em desenvolvimento: em produção não se expõe o mapa da API.
@@ -47,8 +76,8 @@ def criar_app(config: Config | None = None, fonte: FonteDados | None = None, ia:
     app.add_middleware(CabecalhosSeguranca)
     if cfg.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_credentials=False,
-                           allow_methods=["GET", "POST"], allow_headers=["content-type", CABECALHO_TOKEN,
-                                                                        CABECALHO_CLIENTE], max_age=600)
+                           allow_methods=["GET", "POST", "DELETE"],
+                           allow_headers=["content-type", "x-arquivo-nome", CABECALHO_TOKEN, CABECALHO_CLIENTE], max_age=600)
     app.include_router(rotas)
 
     # ----- erros: mensagem clara para o usuário, detalhe só no log do servidor

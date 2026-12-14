@@ -168,3 +168,102 @@ def test_banco_sem_tls_e_recusado():
     with pytest.raises(ErroBanco):
         FontePostgres("postgresql://u:p@h/db?sslmode=disable")
     assert "sslmode=require" in FontePostgres("postgresql://u:p@h/db")._url
+
+
+# ---------- planilha do gestor
+
+CSV = ("Nº Pedido;Cliente;Transportadora;Situação;Prazo;Valor\n"
+       "1;Maria;Ipê Express;Pendente;14/12/2026;R$ 100,00\n"
+       "2;João;Nova Log;Pendente;14/12/2026;R$ 50,00\n").encode()
+
+
+def enviar(c, conteudo=CSV, nome="pedidos.csv", headers=H):
+    return c.post("/api/planilhas", content=conteudo, headers={**headers, "x-arquivo-nome": nome})
+
+
+def test_planilha_fluxo_completo():
+    c = cliente()
+    r = enviar(c)
+    assert r.status_code == 201
+    j = r.json()
+    assert j["pedidos"] == 2 and j["faltam_cortes"] == ["Nova Log"] and not j["pronta"]
+    assert "Cliente" in j["colunas"] and all(f["coluna"] != "Cliente" for f in j["campos"])
+    # sem corte, o plano avisa o que falta
+    r = c.get(f"/api/plano?planilha={j['id']}", headers=H)
+    assert r.status_code == 400 and "horário de corte" in r.json()["detail"]
+    j = c.post(f"/api/planilhas/{j['id']}/ajustes", headers=H, json={"cortes": {"Nova Log": "17:00"}}).json()
+    assert j["pronta"]
+    plano = c.get(f"/api/plano?planilha={j['id']}&pessoas=1&ritmo=1", headers=H).json()
+    assert plano["origem"] == "planilha" and plano["fila"]["total"] == 2
+    assert {i["pedido_id"] for i in plano["fila"]["itens"]} == {"1", "2"}
+    assert "Maria" not in str(plano)
+    assert c.delete(f"/api/planilhas/{j['id']}", headers=H).status_code == 204
+    assert c.get(f"/api/plano?planilha={j['id']}", headers=H).status_code == 404
+
+
+def test_planilha_e_so_de_quem_enviou():
+    c = cliente()
+    id_ = enviar(c, headers={**H, "x-cliente-id": "visitante-a"}).json()["id"]
+    outro = {**H, "x-cliente-id": "visitante-b"}
+    assert c.get(f"/api/planilhas/{id_}", headers=outro).status_code == 404
+    assert c.get(f"/api/plano?planilha={id_}", headers=outro).status_code == 404
+    assert c.get(f"/api/planilhas/{id_}", headers={**H, "x-cliente-id": "visitante-a"}).status_code == 200
+
+
+def test_planilha_ajuste_de_coluna_valida_entrada():
+    c = cliente()
+    id_ = enviar(c).json()["id"]
+    url = f"/api/planilhas/{id_}/ajustes"
+    assert c.post(url, headers=H, json={"mapeamento": {"marca": "Cliente"}}).status_code == 200
+    assert c.post(url, headers=H, json={"mapeamento": {"marca": "Não existe"}}).status_code == 400
+    assert c.post(url, headers=H, json={"mapeamento": {"senha": "Cliente"}}).status_code == 422
+    assert c.post(url, headers=H, json={"cortes": {"Nova Log": "99:99"}}).status_code == 400
+    assert c.post(url, headers=H, json={"mapeamento": {"marca": "Transportadora"}}).status_code == 400
+
+
+def test_planilha_invalida_e_grande_demais():
+    c = cliente()
+    r = enviar(c, conteudo=b"\x00\x01lixo binario")
+    assert r.status_code == 422
+    r = enviar(c, conteudo=b"a" * (4 * 1024 * 1024 + 10))
+    assert r.status_code == 413
+
+
+def test_planilha_id_com_formato_invalido():
+    assert cliente().get("/api/plano?planilha=../../etc", headers=H).status_code == 422
+
+
+# ---------- chat rápido, cache e aquecimento
+
+class IAFalsa(GerenteIA):
+    def provedor(self):
+        from copiloto_cd.llm import Provedor
+        return Provedor("Falsa", "http://x", "k", "modelo-falso")
+
+
+def test_chat_usa_uma_chamada_e_cache(monkeypatch):
+    chamadas = []
+
+    def fabrica(prov, max_tokens=None):
+        def chamar(mensagens):
+            chamadas.append(mensagens)
+            return "Tem 417 pedidos em risco."
+        return chamar
+
+    monkeypatch.setattr("copiloto_cd.llm.chamada_http", fabrica)
+    app = criar_app(Config(api_token=TOKEN), FonteExemplo(DIA), IAFalsa())
+    c = TestClient(app)
+    corpo = {"pergunta": "Quantos pedidos em risco?"}
+    r1 = c.post("/api/perguntas", headers=H, json=corpo).json()
+    r2 = c.post("/api/perguntas", headers=H, json={"pergunta": "quantos   PEDIDOS em risco?"}).json()
+    assert r1["texto"] == r2["texto"] == "Tem 417 pedidos em risco." and len(chamadas) == 1
+
+
+def test_aquecer_prepara_textos_e_perguntas(monkeypatch):
+    n = []
+    monkeypatch.setattr("copiloto_cd.llm.chamada_http", lambda prov, max_tokens=None: (lambda m: n.append(1) or "ok"))
+    app = criar_app(Config(api_token=TOKEN), FonteExemplo(DIA), IAFalsa())
+    s = app.state.servico
+    assert s.aquecer() == 5
+    antes = len(n)
+    assert s.aquecer() == 5 and len(n) == antes  # segunda vez: tudo do cache

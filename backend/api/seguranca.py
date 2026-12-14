@@ -84,7 +84,8 @@ class CabecalhosSeguranca(BaseHTTPMiddleware):
 
 
 def exigir_acesso(grupo: str):
-    """Dependência do FastAPI: confere o token e aplica o limite do grupo ("geral" ou "ia")."""
+    """Dependência do FastAPI: confere o token e aplica o limite do grupo:
+    "geral" (telas), "texto" (resumos, relatórios e Excel), "ia" (chat) ou "planilha" (envio de arquivo)."""
 
     def _dep(request: Request) -> str:
         cfg = request.app.state.config
@@ -92,7 +93,8 @@ def exigir_acesso(grupo: str):
         if not token_ok:
             raise HTTPException(status_code=401, detail="Acesso não autorizado.")
         cliente = identificar_cliente(request, token_ok and bool(cfg.api_token))
-        limite = cfg.limite_perguntas_min if grupo == "ia" else cfg.limite_geral_min
+        limite = {"ia": cfg.limite_perguntas_min, "texto": cfg.limite_textos_min,
+                  "planilha": cfg.limite_planilhas_min}.get(grupo, cfg.limite_geral_min)
         ok, espera = request.app.state.limitador.permitir(f"{grupo}:{cliente}", limite)
         if not ok:
             raise HTTPException(status_code=429, detail=f"Muitas solicitações. Tente de novo em {espera} s.",

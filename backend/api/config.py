@@ -8,7 +8,10 @@
 | CORS_ORIGINS        | Origens do navegador aceitas, separadas por vírgula.                     |
 | GEMINI_API_KEY etc. | Chaves das IAs gratuitas (ver copiloto_cd/llm.py). Ficam só no servidor. |
 | LIMITE_PERGUNTAS_MIN| Perguntas ao chat por minuto por cliente (padrão 8).                     |
+| LIMITE_TEXTOS_MIN   | Resumos, relatórios e Excel por minuto por cliente (padrão 30).          |
+| LIMITE_PLANILHAS_MIN| Envios de planilha por minuto por cliente (padrão 6).                    |
 | LIMITE_GERAL_MIN    | Demais chamadas por minuto por cliente (padrão 120).                     |
+| AQUECER             | "1" (padrão): ao subir, deixa prontos os textos da IA da tela inicial.   |
 """
 
 from __future__ import annotations
@@ -29,6 +32,9 @@ class Config:
     cors_origins: tuple[str, ...] = field(default_factory=tuple)
     limite_perguntas_min: int = 8
     limite_geral_min: int = 120
+    limite_textos_min: int = 30
+    limite_planilhas_min: int = 6
+    aquecer: bool = False
 
     @property
     def producao(self) -> bool:
@@ -50,6 +56,9 @@ class Config:
             cors_origins=origens,
             limite_perguntas_min=inteiro("LIMITE_PERGUNTAS_MIN", 8),
             limite_geral_min=inteiro("LIMITE_GERAL_MIN", 120),
+            limite_textos_min=inteiro("LIMITE_TEXTOS_MIN", 30),
+            limite_planilhas_min=inteiro("LIMITE_PLANILHAS_MIN", 6),
+            aquecer=os.environ.get("AQUECER", "1").strip() not in {"0", "false", "nao", ""},
         )
         cfg.validar()
         return cfg
