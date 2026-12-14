@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T19:42:32+00:00",
+  "title": "Design System: Copiloto do CD",
+  "extensions": {
+    "colorMeta": {
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Fundo off-white",
+        "canonical": "#FAF8F4",
+        "tonalRamp": [
+          "#2F291E",
+          "#5B4B29",
+          "#826A3B",
+          "#A88A4D",
+          "#BFA673",
+          "#D2C19D",
+          "#E5DBC7",
+          "#F5F3EF"
+        ]
+      },
+      "cartao": {
+        "role": "neutral",
+        "displayName": "Cartão branco",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5E5E5E",
+          "#7A7A7A",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5E5E5E",
+          "#7A7A7A",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta secundária",
+        "canonical": "#5E5850",
+        "tonalRamp": [
+          "#282724",
+          "#48433D",
+          "#665F57",
+          "#847C71",
+          "#A19A91",
+          "#BDB8B2",
+          "#D9D7D3",
+          "#F3F2F2"
+        ]
+      },
+      "areia": {
+        "role": "neutral",
+        "displayName": "Areia",
+        "canonical": "#C8B89A",
+        "tonalRamp": [
+          "#2D281F",
+          "#56482F",
+          "#7A6743",
+          "#9E8556",
+          "#B7A27B",
+          "#CDBEA3",
+          "#E2DACA",
+          "#F5F3F0"
+        ]
+      },
+      "areia-clara": {
+        "role": "neutral",
+        "displayName": "Areia clara",
+        "canonical": "#EFE8DC",
+        "tonalRamp": [
+          "#2F281E",
+          "#5B492A",
+          "#81683B",
+          "#A8864D",
+          "#BFA373",
+          "#D2BF9D",
+          "#E5DAC7",
+          "#F5F3EF"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#E6DDCD",
+        "tonalRamp": [
+          "#2E281F",
+          "#58482C",
+          "#7E673F",
+          "#A38652",
+          "#BBA377",
+          "#CFBEA0",
+          "#E4DAC9",
+          "#F5F3F0"
+        ]
+      },
+      "borda-widget": {
+        "role": "neutral",
+        "displayName": "Borda de widget",
+        "canonical": "#DDD3C2",
+        "tonalRamp": [
+          "#2D2820",
+          "#55472F",
+          "#796544",
+          "#9D8358",
+          "#B6A17C",
+          "#CCBDA3",
+          "#E2D9CB",
+          "#F4F3F0"
+        ]
+      },
+      "destaque": {
+        "role": "primary",
+        "displayName": "Azul-tinta",
+        "canonical": "#2C3E5C",
+        "tonalRamp": [
+          "#1E242E",
+          "#2B3C5A",
+          "#3D5680",
+          "#4F70A6",
+          "#7590BD",
+          "#9EB1D1",
+          "#C8D3E5",
+          "#F0F2F5"
+        ]
+      },
+      "risco": {
+        "role": "status",
+        "displayName": "Em risco",
+        "canonical": "#A8322D",
+        "tonalRamp": [
+          "#341A19",
+          "#691F1C",
+          "#952C28",
+          "#C13934",
+          "#D4635E",
+          "#E1928E",
+          "#EEC1BF",
+          "#F7EEEE"
+        ]
+      },
+      "no-prazo": {
+        "role": "status",
+        "displayName": "No prazo",
+        "canonical": "#2A9D7A",
+        "tonalRamp": [
+          "#19342B",
+          "#1C6951",
+          "#289574",
+          "#34C196",
+          "#5ED4B0",
+          "#8EE1C8",
+          "#BFEEDF",
+          "#EEF7F4"
+        ]
+      },
+      "no-prazo-texto": {
+        "role": "status",
+        "displayName": "No prazo (texto)",
+        "canonical": "#1F6F57",
+        "tonalRamp": [
+          "#19332B",
+          "#1D6851",
+          "#299474",
+          "#35BF96",
+          "#60D2B0",
+          "#8FE0C8",
+          "#BFEDDF",
+          "#EEF7F4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o nome do app no cabeçalho."
+      },
+      "kpi-figure": {
+        "displayName": "KPI Figure",
+        "purpose": "Número de cada cartão de indicador."
+      },
+      "kpi-figure-text": {
+        "displayName": "KPI Figure (palavra)",
+        "purpose": "Valor do cartão quando é palavra, não número."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção e da barra lateral."
+      },
+      "frase": {
+        "displayName": "Frase",
+        "purpose": "Frase-resultado do simulador E se."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto de interface, algarismos tabulares."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Resumo e relatório para a liderança."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Rótulos das abas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos e notas dos cartões."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Origem do texto e legendas."
+      },
+      "chart-time": {
+        "displayName": "Chart Time",
+        "purpose": "Horário de corte no gráfico."
+      },
+      "chart-carrier": {
+        "displayName": "Chart Carrier",
+        "purpose": "Transportadora no gráfico."
+      }
+    },
+    "shadows": [
+      {
+        "name": "kpi-soft",
+        "value": "0 1px 2px rgba(20, 20, 20, .04)",
+        "purpose": "Única sombra: cartões de indicador."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-hover",
+        "value": "background .15s ease-out",
+        "purpose": "Troca de fundo no hover do botão de copiar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular",
+        "value": "640px"
+      }
+    ],
+    "layout": {
+      "maxWidth": "1240px",
+      "kpiGrid": "repeat(auto-fit, minmax(200px, 1fr))",
+      "chartRowHeight": "52px + 40px base",
+      "chartBar": "12px, 2px stroke #FAF8F4, 4 ticks, no grid"
+    }
+  },
+  "components": [
+    {
+      "name": "Cartão de indicador",
+      "kind": "card",
+      "refersTo": "kpi-card",
+      "description": "Ficha com rótulo, número grande em Bodoni e nota; tom neutro.",
+      "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-rotulo\">Pedidos pendentes</div><div class=\"ds-kpi-valor\">1.558</div><div class=\"ds-kpi-nota\">1.278 na fila de separação</div></div>",
+      "css": ".ds-kpi{background:#fff;border:1px solid #E6DDCD;border-radius:4px;padding:1.25rem 1.4rem 1.1rem;box-shadow:0 1px 2px rgba(20,20,20,.04);font-family:\"Hanken Grotesk\", system-ui, sans-serif;font-variant-numeric:tabular-nums;color:#141414;max-width:320px}.ds-kpi-rotulo{font-size:.85rem;color:#5E5850;font-weight:500}.ds-kpi-valor{font-family:\"Bodoni Moda\", \"Didot\", \"Bodoni 72\", Georgia, serif;font-size:2.75rem;line-height:1.1;font-weight:500;letter-spacing:-0.01em;margin-top:.35rem}.ds-kpi-nota{font-size:.85rem;color:#5E5850;margin-top:.35rem}"
+    },
+    {
+      "name": "Cartão em risco",
+      "kind": "card",
+      "refersTo": "kpi-card",
+      "description": "Cartão com contagem em risco maior que zero: número em vermelho.",
+      "html": "<div class=\"ds-kpi ds-kpi-risco\"><div class=\"ds-kpi-rotulo\">Em risco de perder o corte</div><div class=\"ds-kpi-valor\">417</div><div class=\"ds-kpi-nota\">nenhum com prazo para hoje</div></div>",
+      "css": ".ds-kpi{background:#fff;border:1px solid #E6DDCD;border-radius:4px;padding:1.25rem 1.4rem 1.1rem;box-shadow:0 1px 2px rgba(20,20,20,.04);font-family:\"Hanken Grotesk\", system-ui, sans-serif;font-variant-numeric:tabular-nums;color:#141414;max-width:320px}.ds-kpi-rotulo{font-size:.85rem;color:#5E5850;font-weight:500}.ds-kpi-valor{font-family:\"Bodoni Moda\", \"Didot\", \"Bodoni 72\", Georgia, serif;font-size:2.75rem;line-height:1.1;font-weight:500;letter-spacing:-0.01em;margin-top:.35rem}.ds-kpi-risco .ds-kpi-valor{color:#A8322D}.ds-kpi-nota{font-size:.85rem;color:#5E5850;margin-top:.35rem}"
+    },
+    {
+      "name": "Botão baixar (primário)",
+      "kind": "button",
+      "refersTo": "button-download",
+      "description": "Download do Excel; única ação em azul-tinta.",
+      "html": "<button class=\"ds-btn-baixar\">Baixar relatório (Excel)</button>",
+      "css": ".ds-btn-baixar{font:600 14px/1 \"Hanken Grotesk\", system-ui, sans-serif;padding:.6rem 1.1rem;border-radius:4px;border:1px solid #2C3E5C;background:#2C3E5C;color:#fff;cursor:pointer;transition:background .15s ease-out}.ds-btn-baixar:hover{background:#141414;border-color:#141414}.ds-btn-baixar:focus-visible{outline:2px solid #2C3E5C;outline-offset:2px}.ds-btn-baixar:active{background:#141414}"
+    },
+    {
+      "name": "Botão copiar (secundário)",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Copia o relatório; contorno em tinta, hover em areia clara.",
+      "html": "<button class=\"ds-btn-copiar\">Copiar relatório</button>",
+      "css": ".ds-btn-copiar{font:600 14px/1 \"Hanken Grotesk\", system-ui, sans-serif;padding:.6rem 1.1rem;border-radius:4px;border:1px solid #141414;background:#FAF8F4;color:#141414;cursor:pointer;transition:background .15s ease-out}.ds-btn-copiar:hover{background:#EFE8DC}.ds-btn-copiar:focus-visible{outline:2px solid #2C3E5C;outline-offset:2px}.ds-btn-copiar:active{background:#EFE8DC}"
+    },
+    {
+      "name": "Abas de texto",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Abas só de texto com sublinhado de 2px azul-tinta na selecionada.",
+      "html": "<nav class=\"ds-abas\"><a class=\"ds-aba ds-aba-ativa\" href=\"#\">Plano do Dia</a><a class=\"ds-aba\" href=\"#\">Relatório do Turno</a></nav>",
+      "css": ".ds-abas{display:flex;gap:2rem;border-bottom:1px solid #E6DDCD;font-family:\"Hanken Grotesk\", system-ui, sans-serif}.ds-aba{display:block;padding:.9rem 0;font-size:1rem;font-weight:500;color:#5E5850;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}.ds-aba:hover{color:#141414}.ds-aba:focus-visible{outline:2px solid #2C3E5C;outline-offset:2px}.ds-aba-ativa{color:#141414;font-weight:600;border-bottom-color:#2C3E5C}"
+    },
+    {
+      "name": "Cabeçalho",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Nome do app em Bodoni à esquerda, data por extenso à direita, filete de areia.",
+      "html": "<header class=\"ds-cabecalho\"><div class=\"ds-titulo\">Copiloto do CD</div><div class=\"ds-data\"><strong>sábado, 12 de dezembro de 2026</strong></div></header>",
+      "css": ".ds-cabecalho{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid #C8B89A;background:#FAF8F4;font-family:\"Hanken Grotesk\", system-ui, sans-serif}.ds-titulo{font-family:\"Bodoni Moda\", \"Didot\", \"Bodoni 72\", Georgia, serif;font-weight:500;font-size:2.6rem;line-height:1.2;letter-spacing:-0.01em;color:#141414}.ds-data{color:#141414;font-size:.95rem}.ds-data strong{font-weight:600}"
+    },
+    {
+      "name": "Bloco de resumo",
+      "kind": "card",
+      "refersTo": "resumo-block",
+      "description": "Texto do resumo ou relatório, com legenda de origem.",
+      "html": "<div class=\"ds-resumo\">Às 08:00 há 1.558 pedidos pendentes. 417 pedidos estão em risco, a começar pelo corte das 11:00.</div><div class=\"ds-origem\">Texto padrão, montado a partir dos números calculados.</div>",
+      "css": ".ds-resumo{background:#fff;border:1px solid #E6DDCD;border-radius:4px;padding:1.25rem 1.5rem;font:400 1.02rem/1.6 \"Hanken Grotesk\", system-ui, sans-serif;color:#141414;max-width:75ch}.ds-origem{color:#5E5850;font:400 .82rem \"Hanken Grotesk\", system-ui, sans-serif;margin-top:.5rem}"
+    },
+    {
+      "name": "Ordem de entrada por corte",
+      "kind": "custom",
+      "refersTo": "chart-time",
+      "description": "Linha do gráfico-assinatura: horário em Bodoni, transportadora, barra empilhada no prazo / em risco.",
+      "html": "<div class=\"ds-corte\"><div class=\"ds-corte-linha\"><span class=\"ds-corte-hora\">11:00</span><span class=\"ds-corte-nome\">Ipê Express</span></div><div class=\"ds-corte-barra\"><span class=\"ds-prazo\" style=\"width:62%\"></span><span class=\"ds-risco\" style=\"width:20%\"></span><b>80</b></div></div>",
+      "css": ".ds-corte{background:#FAF8F4;padding:8px;font-family:\"Hanken Grotesk\", system-ui, sans-serif}.ds-corte-linha{display:flex;gap:12px;align-items:baseline}.ds-corte-hora{font-family:\"Bodoni Moda\", \"Didot\", \"Bodoni 72\", Georgia, serif;font-size:16px;color:#141414}.ds-corte-nome{font-size:13px;color:#5E5850}.ds-corte-barra{display:flex;align-items:center;gap:2px;margin-top:4px}.ds-prazo,.ds-risco{display:block;height:12px}.ds-prazo{background:#2A9D7A}.ds-risco{background:#A8322D}.ds-corte-barra b{font-size:12px;font-weight:600;color:#141414;margin-left:6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Ficha da Maison",
+    "overview": "Uma tela de controle de centro de distribuição que se lê como a ficha interna de uma casa de moda: calma, exata, com o espaço em branco fazendo a hierarquia. O chão é off-white quente, a tinta é quase preta, a areia aparece só em filetes e na barra lateral, e um único azul-tinta discreto marca a ação principal e a aba selecionada. Os números grandes são compostos em Bodoni Moda, como preços numa ficha de coleção; todo o resto fala em Hanken Grotesk, com algarismos tabulares.\n\nO sistema recusa o padrão da categoria: o painel SaaS cinza com gradientes azuis, ícones em ladrilhos e cores de status espalhadas. Aqui a cor só aparece quando carrega significado operacional: vermelho é \"em risco\", verde é \"no prazo\", e mais nada. A leitura do risco vem antes de tudo: data do dia, três números, resumo, depois o resto.\n\nA peça-assinatura é o gráfico de risco por corte desenhado como a ordem de entrada de um desfile: uma linha por horário de corte e transportadora, o horário em Bodoni, o nome ao lado, e a barra empilhada no prazo / em risco ocupando a largura inteira abaixo.",
+    "keyCharacteristics": [
+      "Off-white, tinta e areia; um só destaque azul-tinta (#2C3E5C).",
+      "Serifada de alto contraste só para título, títulos de seção, números de indicador, frase do simulador e horários do gráfico.",
+      "Filetes de 1px no lugar de sombras e caixas pesadas; cantos de 4px.",
+      "Vermelho e verde reservados ao estado do pedido; nenhuma outra cor semântica.",
+      "Interface inteira em pt-BR, sem emojis, sem marcas reais."
+    ],
+    "rules": [
+      {
+        "name": "The Two Signals Rule",
+        "body": "Vermelho só para \"em risco\", verde só para \"no prazo\". Uma contagem em risco maior que zero é sempre vermelha, em qualquer cartão. Melhora, ganho ou valor protegido se mostra por sinal e palavra (\"Valor protegido\", \"-12 pedidos\"), nunca em verde.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "O azul-tinta é o único destaque. Se aparece um segundo acento, ou o azul aparece em dado, está errado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Is Scarce Rule",
+        "body": "Bodoni Moda só no título, títulos de seção, números dos cartões, frase do simulador e horários do gráfico. Rótulos, botões, tabelas e texto corrido são sempre Hanken Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Rótulos em caixa normal, sem caixa-alta espaçada e sem sobretítulos acima dos títulos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separação se faz com filete de 1px (areia sob o cabeçalho, linha nos cartões e tabelas), nunca com sombra maior que a dos cartões.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** manter o off-white (#FAF8F4) como chão e o branco (#FFFFFF) só para cartões e blocos de texto.",
+      "**Do** usar o azul-tinta (#2C3E5C) apenas para ação principal, aba selecionada, links e foco.",
+      "**Do** pintar de vermelho (#A8322D) toda contagem em risco maior que zero, e usar #1F6F57 quando o verde for texto.",
+      "**Do** mostrar melhora por sinal e palavra (\"Valor protegido\", \"-12 pedidos\").",
+      "**Do** compor números de indicador em Bodoni Moda 500 e todo texto de interface em Hanken Grotesk com algarismos tabulares.",
+      "**Do** escrever toda a interface em pt-BR, com números no formato brasileiro (1.234,56; R$).",
+      "**Do** separar com filetes de 1px e cantos de 4px."
+    ],
+    "donts": [
+      "**Don't** usar vermelho ou verde para qualquer coisa além de \"em risco\" e \"no prazo\", nem verde para indicar melhora.",
+      "**Don't** usar emojis, ícones decorativos ou ladrilhos de ícone.",
+      "**Don't** citar logos, nomes ou cores de empresas reais; marcas e transportadoras são fictícias.",
+      "**Don't** adicionar sombras além de `0 1px 2px rgba(20, 20, 20, .04)` nos cartões, nem gradientes.",
+      "**Don't** usar rótulos em caixa-alta espaçada ou sobretítulos acima dos títulos.",
+      "**Don't** introduzir um segundo acento de cor nem estender a Bodoni a rótulos, botões ou tabelas.",
+      "**Don't** pôr grade de fundo no gráfico de risco por corte."
+    ]
+  }
+}

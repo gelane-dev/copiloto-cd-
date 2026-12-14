@@ -1,0 +1,30 @@
+# Tema do Copiloto do CD: editorial de moda. Papel, preto e areia; ação principal em preto, cantos retos.
+# Vermelho e verde ficam reservados para "em risco" e "no prazo" (definidos no CSS do app).
+[theme]
+base = "light"
+primaryColor = "#111111"
+backgroundColor = "#F4F1EC"
+secondaryBackgroundColor = "#ECE6DC"
+textColor = "#141414"
+linkColor = "#111111"
+borderColor = "#D9D0C2"
+showWidgetBorder = true
+baseRadius = "0px"
+buttonRadius = "0px"
+font = "Hanken Grotesk:https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+headingFont = "Bodoni Moda:https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&display=swap"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+baseFontSize = 16
+chartCategoricalColors = ["#2A9D7A", "#A8322D"]
+dataframeHeaderBackgroundColor = "#ECE6DC"
+dataframeBorderColor = "#D9D0C2"
+
+[theme.sidebar]
+backgroundColor = "#EFE8DC"
+secondaryBackgroundColor = "#FAF8F4"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
