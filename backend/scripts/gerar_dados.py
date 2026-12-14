@@ -1,6 +1,6 @@
-"""Gera data/pedidos.csv, data/transportadoras.csv e data/produtividade.csv com dados simulados.
+"""Gera database/exemplos/pedidos.csv, transportadoras.csv e produtividade.csv com dados fictícios.
 
-Uso:  python scripts/gerar_dados.py [--data AAAA-MM-DD] [--n 3000] [--seed 42]
+Uso:  python scripts/gerar_dados.py   (dentro de backend/) [--data AAAA-MM-DD] [--n 3000] [--seed 42]
 """
 
 import argparse
@@ -19,7 +19,7 @@ def main() -> None:
     p.add_argument("--data", type=date.fromisoformat, default=date.today(), help="dia de referência (padrão: hoje)")
     p.add_argument("--n", type=int, default=3000, help="quantidade de pedidos")
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--saida", type=Path, default=RAIZ / "data")
+    p.add_argument("--saida", type=Path, default=RAIZ.parent / "database" / "exemplos")
     args = p.parse_args()
 
     args.saida.mkdir(parents=True, exist_ok=True)

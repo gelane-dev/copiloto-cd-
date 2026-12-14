@@ -1,0 +1,9 @@
+[project]
+name = "copiloto-cd-api"
+version = "2.0.0"
+description = "API do Copiloto do CD: plano do dia, relatório do turno e chat com IA sobre dados agregados."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

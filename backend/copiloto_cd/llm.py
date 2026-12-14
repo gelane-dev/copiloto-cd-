@@ -174,7 +174,7 @@ VARIAVEIS_CHAVE = {"GEMINI_API_KEY": "Google Gemini", "GROQ_API_KEY": "Groq", "O
 def listar_opcoes(chaves: dict[str, str] | None = None) -> tuple[list[OpcaoIA], list[str]]:
     """Todos os provedores configurados, na ordem de preferência, e avisos dos que falharam.
 
-    `chaves` (ex.: digitadas na tela ou lidas do secrets.toml) tem prioridade sobre as
+    `chaves` (ex.: passadas em testes) têm prioridade sobre as
     variáveis de ambiente. Um provedor com problema (chave inválida, fora do ar) não impede os outros.
     """
     chaves = {k: v.strip() for k, v in (chaves or {}).items() if v and v.strip()}

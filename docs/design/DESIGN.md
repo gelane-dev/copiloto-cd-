@@ -1,3 +1,6 @@
+> **Nota (versão 2):** a interface agora é Next.js (`frontend/`); os tokens abaixo estão em
+> `frontend/src/app/globals.css`. As menções ao Streamlit descrevem a versão 1.
+
 ---
 name: Copiloto do CD
 description: Painel de turno de um centro de distribuição de moda, lido como a ficha interna de uma maison.
