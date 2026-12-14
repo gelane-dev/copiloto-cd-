@@ -1,0 +1,62 @@
+# Deploy: Neon + Render + Vercel
+
+Ordem: banco → API → frontend. Tudo no plano gratuito. **Segredos são colados direto nos painéis**, nunca
+no chat, no código ou no Git.
+
+## 0. Gerar o token compartilhado
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Guarde o resultado num gerenciador de senhas. Ele vai em dois lugares: Render (`API_TOKEN`) e Vercel (`API_TOKEN`).
+
+## 1. Banco no Neon
+
+1. Em console.neon.tech, crie o projeto `copiloto-cd` na região **AWS US East 2 (Ohio)**.
+2. Em **Roles → New role**, crie `copiloto_api`. O Neon mostra a senha uma vez; guarde.
+3. Em **Connect**, copie a conexão do **dono** (`neondb_owner`). No seu computador:
+
+   ```bash
+   cd backend
+   set DATABASE_URL_ADMIN=<conexão do dono>        # PowerShell: $env:DATABASE_URL_ADMIN="..."
+   python -m scripts.banco migrar
+   python -m scripts.banco carregar-exemplo --data 2026-12-14
+   ```
+
+4. Monte a URL da API com o papel só-leitura (a do **Connect** trocando usuário e senha):
+   `postgresql://copiloto_api:<senha>@<host>/neondb?sslmode=require`
+
+## 2. API no Render
+
+1. Em dashboard.render.com: **New → Blueprint**, escolha o repositório. O Render lê o `render.yaml`.
+2. Preencha os segredos pedidos: `API_TOKEN`, `DATABASE_URL` (URL só-leitura do passo 1.4) e
+   `GEMINI_API_KEY` (e/ou `GROQ_API_KEY`).
+3. Depois do deploy, teste: `https://<seu-servico>.onrender.com/api/saude` → `{"ok":true}`.
+
+O plano gratuito "dorme" após 15 minutos sem uso; a primeira chamada leva até ~50 s. A tela mostra
+"tente de novo em alguns segundos" nesse caso.
+
+## 3. Frontend no Vercel
+
+```bash
+cd frontend
+npx vercel link                  # escolha criar o projeto copiloto-cd
+npx vercel env add API_URL production      # https://<seu-servico>.onrender.com
+npx vercel env add API_TOKEN production    # o mesmo token do passo 0 (sensitive)
+npx vercel --prod
+```
+
+Ou, pelo painel: **Add New → Project**, importe o repositório, **Root Directory = `frontend`**, e crie as
+variáveis `API_URL` e `API_TOKEN` (marque **Sensitive**).
+
+## 4. Conferir
+
+- O site abre e mostra "Dados: Banco da operação".
+- `https://<site>/api/copiloto/admin` → 404 (ponte só aceita a lista fixa).
+- `https://<api>/api/plano` sem token → 401.
+- `https://<api>/docs` → 404 (produção).
+
+## Trocar o token (rotação)
+
+Gere um novo, atualize primeiro no Render e logo em seguida no Vercel (e faça um redeploy no Vercel).
