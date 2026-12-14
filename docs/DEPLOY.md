@@ -34,8 +34,16 @@ Guarde o resultado num gerenciador de senhas. Ele vai em dois lugares: Render (`
    `GEMINI_API_KEY` (e/ou `GROQ_API_KEY`).
 3. Depois do deploy, teste: `https://<seu-servico>.onrender.com/api/saude` → `{"ok":true}`.
 
-O plano gratuito "dorme" após 15 minutos sem uso; a primeira chamada leva até ~50 s. A tela mostra
-"tente de novo em alguns segundos" nesse caso.
+O plano gratuito "dorme" após 15 minutos sem uso; a primeira chamada leva até ~50 s. Para evitar isso:
+
+- No GitHub: **Settings → Secrets and variables → Actions → Variables → New variable**,
+  `API_URL = https://<seu-servico>.onrender.com`. O workflow `manter-api-acordada.yml` passa a chamar
+  `/api/saude` a cada 10 min (é variável, não segredo: essa rota é pública e não expõe nada).
+  O GitHub desliga agendamentos depois de 60 dias sem commit; nesse caso reative em **Actions**.
+- Alternativa: uma tarefa no cron-job.org chamando a mesma URL a cada 10 min.
+
+Ao subir, a API deixa prontos os textos da tela inicial e as respostas das perguntas sugeridas
+(`AQUECER=1`, já no `render.yaml`).
 
 ## 3. Frontend no Vercel
 

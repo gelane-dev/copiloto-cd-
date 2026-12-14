@@ -11,6 +11,10 @@ Apoio ao gestor de um centro de distribuição de moda, em três telas:
   agente de IA do CD (personalidade em `backend/copiloto_cd/persona.py`), que consulta só totais calculados
   pelo sistema.
 
+O gestor pode **enviar a própria planilha de pedidos** (Excel, CSV, ODS ou JSON, do jeito que sai do ERP).
+O sistema acha as colunas, converte datas, valores e situações, junta linhas por item, pede só o horário de
+corte que faltar e gera o mesmo plano. A planilha fica só na memória, por 2 h, e só quem enviou acessa.
+
 **Todas as contas são feitas pelo sistema, em Python. A IA só redige o texto.** Todo número que a IA escreve
 precisa existir nos dados que ela recebeu; se não existir, o texto é descartado e entra um texto padrão.
 

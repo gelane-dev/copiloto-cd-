@@ -34,6 +34,19 @@ Render, acrescentando o token do servidor.
   por canal, totais do dia e produtividade do turno. Não existe ferramenta que liste pedidos.
 - Nos textos da liderança, a IA recebe uma lista de fatos já calculados, não a tabela de pedidos.
 - Testado: pedir "o CPF dos clientes" ou "a chave de API" recebe "Não tenho essa informação nos dados do dia".
+- O chat recebe os mesmos agregados de uma vez (listas cortadas em 15 itens), nunca a lista de pedidos.
+
+### Planilha enviada pelo gestor
+
+- Fica **só na memória** da API, nunca em disco nem no banco, e é apagada em 2 h, ou na hora pelo botão
+  "Voltar aos dados". Cada visitante tem no máximo 3; a API guarda no máximo 200.
+- Fica presa a quem enviou: o id é aleatório (128 bits) e, mesmo com ele, outro visitante recebe 404.
+- Só as colunas que o plano usa são lidas; nome, CPF, e-mail, endereço e qualquer outra coluna são
+  descartados na leitura. A IA recebe só os totais, como nos dados de demonstração (testado).
+- Arquivo até 4 MB, 50 mil linhas e 200 colunas. Arquivos compactados (xlsx/ods) com mais de 60 MB
+  descompactados são recusados (zip bomb), e o XML é lido com `defusedxml`.
+- Texto que começa com `=`, `+`, `-` ou `@` perde esse caractere, para não virar fórmula no Excel exportado
+  (CSV injection).
 
 ## 4. A IA não inventa números
 
@@ -46,8 +59,9 @@ redigiram cada texto vão no campo `origem` da resposta da API, para auditoria.
 
 - A pergunta do usuário é limitada a 400 caracteres, sem caracteres de controle, e vai como texto puro.
 - O cliente não escolhe modelo, provedor nem chave: campos extras no pedido são recusados (`extra = forbid`).
-- Mesmo que a IA seja convencida a "ignorar instruções", ela só consegue chamar ferramentas que devolvem
-  agregados. Não há o que vazar.
+- A pergunta vai entre delimitadores (`<<< >>>`, removidos do texto do usuário) e o prompt manda tratar
+  o que está ali como pergunta, nunca como instrução.
+- Mesmo que a IA seja convencida a "ignorar instruções", ela só tem agregados. Não há o que vazar.
 
 ## 6. Banco com menor privilégio
 
@@ -59,10 +73,12 @@ redigiram cada texto vão no campo `origem` da resposta da API, para auditoria.
 
 ## 7. Abuso e disponibilidade
 
-- Limite por visitante: 8 perguntas por minuto ao chat/IA e 120 chamadas por minuto no resto.
+- Limite por visitante, por minuto: 8 perguntas ao chat, 30 textos/planilhas Excel, 6 envios de planilha e
+  120 chamadas no resto.
   O visitante é identificado por um id anônimo; a API guarda só um hash dele, nunca o IP.
 - Toda entrada tem faixa: pessoas 0–500, ritmo 0–500, hora válida, turno de uma lista, até 500 linhas por página.
-- Respostas da IA ficam em cache por 15 minutos: repetir a mesma tela não gasta cota.
+- Respostas da IA ficam em cache por 6 h, ligadas à versão dos dados: repetir a mesma tela ou pergunta
+  não gasta cota, e dado novo nunca recebe texto velho.
 
 ## 8. Erros e logs sem vazamento
 
