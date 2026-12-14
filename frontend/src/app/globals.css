@@ -865,3 +865,113 @@ footer.rodape {
     height: 112px;
   }
 }
+
+/* ---------- planilha do gestor */
+.fonte-dados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px dashed var(--borda);
+  background: var(--superficie);
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+.fonte-dados b {
+  color: var(--texto);
+}
+.fonte-dados.arrastando {
+  border-color: var(--tinta);
+  background: var(--papel-2);
+}
+.fonte-acoes {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.fonte-erro {
+  flex-basis: 100%;
+  margin: 0;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.revisao {
+  border: 1px solid var(--tinta);
+  background: var(--superficie);
+  padding: 1.25rem 1.4rem 1.4rem;
+  margin-bottom: 2rem;
+}
+.revisao-resumo {
+  margin: 0 0 0.75rem;
+}
+.revisao-avisos {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem 0.6rem 1.6rem;
+  background: #f3ead8;
+  border-left: 3px solid var(--atencao);
+  font-size: 0.92rem;
+}
+.revisao-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+.revisao h3 {
+  font-family: var(--serifa);
+  font-weight: 500;
+  font-size: 1.3rem;
+  margin: 0.5rem 0 0.6rem;
+}
+table.mapa th {
+  position: static;
+  background: none;
+  font-size: 0.92rem;
+  color: var(--texto);
+  padding: 0.4rem 0.8rem 0.4rem 0;
+  white-space: normal;
+}
+table.mapa td {
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--borda);
+}
+table.mapa tr:first-child td {
+  border-top: 0;
+}
+table.mapa select,
+table.mapa input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--borda);
+  background: #fff;
+  padding: 0 0.5rem;
+}
+table.mapa tr[data-falta="true"] input {
+  border-color: var(--risco);
+}
+.nota-corte {
+  margin: 0 0 0.5rem;
+  color: var(--risco);
+  font-size: 0.92rem;
+}
+.privacidade {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin: 1.25rem 0 0;
+}
+@media (max-width: 760px) {
+  .revisao-grade {
+    grid-template-columns: 1fr;
+  }
+}

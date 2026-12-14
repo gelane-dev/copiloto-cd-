@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Cenario, Status } from "@/lib/api";
+import type { Cenario, EstadoPlanilha, Status } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { Chat } from "./Chat";
 import { PlanoDoDia } from "./PlanoDoDia";
@@ -22,6 +22,7 @@ type Aba = (typeof ABAS)[number]["id"];
 export function Painel() {
   const [aba, setAba] = useState<Aba>("plano");
   const [cenario, setCenario] = useState<Cenario>({ pessoas: 8, ritmo: 15, hora: "08:00" });
+  const [planilha, setPlanilha] = useState<EstadoPlanilha | null>(null);
   const status = useApi<Status>("status", {}, 0);
 
   function teclado(e: React.KeyboardEvent, i: number) {
@@ -55,7 +56,7 @@ export function Painel() {
             ))}
           </nav>
           <span className="quando" aria-live="polite">
-            {s ? <>{diaSemana(s.data_referencia)} · </> : null}<b>{cenario.hora}</b>
+            {s ? <>{diaSemana(planilha?.data_referencia ?? s.data_referencia)} · </> : null}<b>{cenario.hora}</b>
           </span>
         </div>
       </header>
@@ -68,13 +69,17 @@ export function Painel() {
           </div>
         )}
         <div id="painel-plano" role="tabpanel" aria-labelledby="aba-plano" hidden={aba !== "plano"}>
-          {aba === "plano" && <PlanoDoDia cenario={cenario} mudar={setCenario} />}
+          {aba === "plano" && (
+            <PlanoDoDia key={planilha?.id ?? "base"} cenario={cenario} mudar={setCenario} planilha={planilha}
+              definirPlanilha={setPlanilha}
+              origemBase={s?.dados} />
+          )}
         </div>
         <div id="painel-relatorio" role="tabpanel" aria-labelledby="aba-relatorio" hidden={aba !== "relatorio"}>
           {aba === "relatorio" && <RelatorioTurno />}
         </div>
         <div id="painel-chat" role="tabpanel" aria-labelledby="aba-chat" hidden={aba !== "chat"}>
-          <Chat cenario={cenario} sugestoes={s?.perguntas_exemplo ?? []} temIA={s ? !!s.ia : true} />
+          <Chat key={planilha?.id ?? "base"} cenario={cenario} sugestoes={s?.perguntas_exemplo ?? []} temIA={s ? !!s.ia : true} planilha={planilha} />
         </div>
       </main>
 

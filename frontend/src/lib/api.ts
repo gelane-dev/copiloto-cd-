@@ -15,6 +15,7 @@ export type ItemFila = {
 };
 export type Plano = {
   data_referencia: string;
+  origem: "banco" | "exemplo" | "planilha";
   indicadores: {
     hora_referencia: string; data_referencia: string; pessoas_separacao: number; capacidade_por_hora: number;
     total_pendentes: number; pendentes_na_fila_separacao: number; pedidos_em_risco: number; valor_em_risco: number;
@@ -75,7 +76,7 @@ export async function obter<T>(caminho: string, params: Parameters<typeof qs>[0]
   return tratar<T>(await fetch(`${BASE}/${caminho}${qs(params)}`, { signal, cache: "no-store" }));
 }
 
-export async function perguntar(corpo: Cenario & { pergunta: string; data?: string; turno?: string }): Promise<RespostaChat> {
+export async function perguntar(corpo: Cenario & { pergunta: string; data?: string; turno?: string; planilha?: string }): Promise<RespostaChat> {
   return tratar<RespostaChat>(
     await fetch(`${BASE}/perguntas`, {
       method: "POST",
@@ -83,6 +84,42 @@ export async function perguntar(corpo: Cenario & { pergunta: string; data?: stri
       body: JSON.stringify(corpo),
     }),
   );
+}
+
+// ---------- planilha do gestor
+export type EstadoPlanilha = {
+  id: string; arquivo: string; aba: string | null; data_referencia: string; linhas_lidas: number; pedidos: number;
+  pendentes: number; colunas: string[]; campos: { campo: string; nome: string; coluna: string | null }[];
+  cortes: { transportadora: string; horario: string | null }[]; faltam_cortes: string[]; avisos: string[];
+  pronta: boolean; expira_em_min: number;
+};
+
+export async function enviarPlanilha(arquivo: File): Promise<EstadoPlanilha> {
+  return tratar<EstadoPlanilha>(
+    await fetch(`${BASE}/planilhas`, {
+      method: "POST",
+      headers: { "content-type": "application/octet-stream", "x-arquivo-nome": encodeURIComponent(arquivo.name) },
+      body: arquivo,
+    }),
+  );
+}
+
+export async function ajustarPlanilha(
+  id: string, ajustes: { mapeamento?: Record<string, string | null>; cortes?: Record<string, string> },
+): Promise<EstadoPlanilha> {
+  return tratar<EstadoPlanilha>(
+    await fetch(`${BASE}/planilhas/${id}/ajustes`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ajustes),
+    }),
+  );
+}
+
+export async function verPlanilha(id: string): Promise<EstadoPlanilha> {
+  return tratar<EstadoPlanilha>(await fetch(`${BASE}/planilhas/${id}`, { cache: "no-store" }));
+}
+
+export async function removerPlanilha(id: string): Promise<void> {
+  await fetch(`${BASE}/planilhas/${id}`, { method: "DELETE" });
 }
 
 export function urlExcel(caminho: "plano/excel" | "relatorio/excel", params: Parameters<typeof qs>[0]): string {

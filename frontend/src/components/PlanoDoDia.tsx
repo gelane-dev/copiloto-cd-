@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { Cenario, Plano, Simulacao, Texto } from "@/lib/api";
+import type { Cenario, EstadoPlanilha, Plano, Simulacao, Texto } from "@/lib/api";
 import { fmt, urlExcel } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
+import { Planilha } from "./Planilha";
 import { BotaoCopiar, Erro, Esqueleto, FaixaAgora, Kpi, Secao, RecadoTeo } from "./Comuns";
 
 const limitar = (n: number, min: number, max: number) => Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
@@ -25,16 +26,20 @@ function Passo({ id, rotulo, valor, min, max, passo = 1, mudar, nota }: {
   );
 }
 
-export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Cenario) => void }) {
+export function PlanoDoDia({ cenario, mudar, planilha, definirPlanilha, origemBase }: {
+  cenario: Cenario; mudar: (c: Cenario) => void; planilha: EstadoPlanilha | null;
+  definirPlanilha: (p: EstadoPlanilha | null) => void; origemBase?: string;
+}) {
+  const fonte = { ...cenario, planilha: planilha?.id };
   const [soRisco, setSoRisco] = useState(false);
   const [ajuste, setAjuste] = useState(0);
   const [ritmoSim, setRitmoSim] = useState<number | null>(null);
 
-  const plano = useApi<Plano>("plano", { ...cenario, so_risco: soRisco, limite: 60 });
-  const resumo = useApi<Texto>("plano/resumo", cenario, 700);
+  const plano = useApi<Plano>("plano", { ...fonte, so_risco: soRisco, limite: 60 });
+  const resumo = useApi<Texto>("plano/resumo", fonte, 700);
   const mudouSimulacao = ajuste !== 0 || (ritmoSim !== null && ritmoSim !== cenario.ritmo);
   const sim = useApi<Simulacao>(mudouSimulacao ? "plano/simulacao" : null,
-    { ...cenario, ajuste, ritmo_simulado: ritmoSim ?? cenario.ritmo });
+    { ...fonte, ajuste, ritmo_simulado: ritmoSim ?? cenario.ritmo });
 
   const p = plano.dados;
   const ind = p?.indicadores;
@@ -42,6 +47,7 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
 
   return (
     <>
+      <Planilha ativa={planilha} definir={definirPlanilha} origemBase={origemBase} />
       <div className="controles" role="group" aria-label="Cenário do turno">
         <Passo id="pessoas" rotulo="Pessoas na separação" valor={cenario.pessoas} min={0} max={500}
           mudar={(n) => mudar({ ...cenario, pessoas: n })} nota="Quem está separando agora" />
@@ -84,7 +90,7 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
               {resumo.erro && <Erro mensagem={resumo.erro} tentar={resumo.tentar} />}
               <RecadoTeo {...resumo.dados} carregando={resumo.carregando} quando={`plano das ${cenario.hora}`} />
               <div className="acoes">
-                <a className="botao" href={urlExcel("plano/excel", cenario)} download>Baixar plano em Excel</a>
+                <a className="botao" href={urlExcel("plano/excel", fonte)} download>Baixar plano em Excel</a>
               </div>
             </Secao>
 

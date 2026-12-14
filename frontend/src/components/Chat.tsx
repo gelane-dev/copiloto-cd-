@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Cenario } from "@/lib/api";
+import type { Cenario, EstadoPlanilha } from "@/lib/api";
 import { ErroApi, perguntar } from "@/lib/api";
 import { Rosto } from "./Comuns";
 
@@ -19,7 +19,9 @@ const ONDE_OLHOU: Record<string, string> = {
 };
 const LIMITE = 400;
 
-export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoes: string[]; temIA: boolean }) {
+export function Chat({ cenario, sugestoes, temIA, planilha }: {
+  cenario: Cenario; sugestoes: string[]; temIA: boolean; planilha: EstadoPlanilha | null;
+}) {
   const [msgs, setMsgs] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
   const [pensando, setPensando] = useState(false);
@@ -37,7 +39,7 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
     setTexto("");
     setPensando(true);
     try {
-      const r = await perguntar({ ...cenario, pergunta: p });
+      const r = await perguntar({ ...cenario, pergunta: p, planilha: planilha?.id });
       const lugares = r.consultas.map((c) => ONDE_OLHOU[c]).filter(Boolean);
       const olhou = lugares.length ? `Olhei ${lugares.join(" e ")}.` : undefined;
       setMsgs((m) => [...m, { de: "teo", texto: r.texto, olhou, aviso: r.aviso }]);
@@ -55,6 +57,7 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
       <div className="chat-topo">
         <span className="cenario-chat">
           Conversa sobre o plano das {cenario.hora}, com {cenario.pessoas} pessoas na separação
+          {planilha ? ` · planilha ${planilha.arquivo}` : ""}
         </span>
         {msgs.length > 0 && (
           <button className="botao contorno" onClick={() => setMsgs([])} disabled={pensando}>Nova conversa</button>
