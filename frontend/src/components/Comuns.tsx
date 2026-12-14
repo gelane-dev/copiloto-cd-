@@ -3,16 +3,11 @@
 import { useState } from "react";
 import type { Decisao } from "@/lib/api";
 
-export function Secao({ sobre, titulo, acoes, children }: {
-  sobre: string; titulo: string; acoes?: React.ReactNode; children: React.ReactNode;
-}) {
+export function Secao({ titulo, acoes, children }: { titulo: string; acoes?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="secao" aria-label={titulo}>
       <header>
-        <div>
-          <div className="sobre">{sobre}</div>
-          <h2>{titulo}</h2>
-        </div>
+        <h2>{titulo}</h2>
         {acoes}
       </header>
       {children}
@@ -77,18 +72,28 @@ export function BotaoCopiar({ texto }: { texto: string }) {
   );
 }
 
-export function TextoIA({ texto, origem, aviso, carregando }: {
-  texto?: string; origem?: string; aviso?: string | null; carregando: boolean;
+export function Rosto({ tamanho = 36 }: { tamanho?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="rosto" src="/teo-rosto.webp" alt="" width={tamanho} height={tamanho} style={{ width: tamanho, height: tamanho }} />;
+}
+
+/** Texto escrito pelo Téo (o agente). O aviso aparece só quando a IA não respondeu e entrou o texto padrão. */
+export function RecadoTeo({ texto, aviso, carregando, quando }: {
+  texto?: string; aviso?: string | null; carregando: boolean; quando?: string;
 }) {
-  if (carregando && !texto) return <Esqueleto altura="9rem" />;
+  if (carregando && !texto) {
+    return (
+      <div className="recado">
+        <div className="recado-quem"><Rosto /><span><b>Téo</b> está conferindo os números…</span></div>
+        <Esqueleto altura="6rem" />
+      </div>
+    );
+  }
   if (!texto) return null;
   return (
-    <div aria-busy={carregando}>
-      <div className="texto-ia">{texto}</div>
-      <div className="origem">
-        {origem === "template" ? "Texto padrão, montado direto dos números" : `Redigido por ${origem}`} · números
-        calculados pelo sistema, não pela IA
-      </div>
+    <div className="recado" aria-busy={carregando}>
+      <div className="recado-quem"><Rosto /><span><b>Téo</b>{quando ? ` · ${quando}` : ""}</span></div>
+      <p>{texto}</p>
       {aviso && <div className="aviso">{aviso}</div>}
     </div>
   );

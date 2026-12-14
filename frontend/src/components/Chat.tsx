@@ -3,17 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import type { Cenario } from "@/lib/api";
 import { ErroApi, perguntar } from "@/lib/api";
+import { Rosto } from "./Comuns";
 
 type Mensagem =
   | { de: "usuario"; texto: string }
-  | { de: "ia"; texto: string; origem?: string; aviso?: string | null; erro?: boolean };
+  | { de: "teo"; texto: string; olhou?: string; aviso?: string | null; erro?: boolean };
 
-const NOMES_CONSULTA: Record<string, string> = {
-  resumo_geral: "totais do dia",
-  risco_por_marca: "risco por marca",
-  risco_por_transportadora: "risco por transportadora",
-  risco_por_canal: "risco por canal",
-  produtividade_turno: "produtividade do turno",
+// O que o Téo consultou, dito do jeito dele.
+const ONDE_OLHOU: Record<string, string> = {
+  resumo_geral: "os totais do dia",
+  risco_por_marca: "o risco por marca",
+  risco_por_transportadora: "os cortes das transportadoras",
+  risco_por_canal: "o risco por canal",
+  produtividade_turno: "a produtividade do turno",
 };
 const LIMITE = 400;
 
@@ -25,7 +27,7 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
   const campo = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    fim.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (msgs.length) fim.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [msgs, pensando]);
 
   async function enviar(pergunta: string) {
@@ -36,12 +38,12 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
     setPensando(true);
     try {
       const r = await perguntar({ ...cenario, pergunta: p });
-      const consultas = r.consultas.map((c) => NOMES_CONSULTA[c] ?? c.replaceAll("_", " "));
-      const origem = `${consultas.length ? `Consultou: ${consultas.join(", ")} · ` : ""}${r.ia}`;
-      setMsgs((m) => [...m, { de: "ia", texto: r.texto, origem, aviso: r.aviso }]);
+      const lugares = r.consultas.map((c) => ONDE_OLHOU[c]).filter(Boolean);
+      const olhou = lugares.length ? `Olhei ${lugares.join(" e ")}.` : undefined;
+      setMsgs((m) => [...m, { de: "teo", texto: r.texto, olhou, aviso: r.aviso }]);
     } catch (e) {
-      const msg = e instanceof ErroApi ? e.message : "Sem conexão com o servidor. Tente de novo.";
-      setMsgs((m) => [...m, { de: "ia", texto: msg, erro: true }]);
+      const msg = e instanceof ErroApi ? e.message : "Fiquei sem sinal aqui. Tenta de novo?";
+      setMsgs((m) => [...m, { de: "teo", texto: msg, erro: true }]);
     } finally {
       setPensando(false);
       campo.current?.focus();
@@ -51,25 +53,32 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
   return (
     <div className="chat">
       <div className="chat-topo">
-        <div className="sobre">Pergunte ao copiloto · cenário das {cenario.hora} com {cenario.pessoas} pessoas</div>
+        <span className="cenario-chat">
+          Conversa sobre o plano das {cenario.hora}, com {cenario.pessoas} pessoas na separação
+        </span>
         {msgs.length > 0 && (
           <button className="botao contorno" onClick={() => setMsgs([])} disabled={pensando}>Nova conversa</button>
         )}
       </div>
 
       {msgs.length === 0 ? (
-        <div className="boas-vindas">
-          <div className="sobre">Dados do dia, em linguagem simples</div>
-          <h2>O que você quer saber?</h2>
-          <p>
-            A IA consulta só os totais calculados pelo sistema (risco por transportadora, marca, corte, produtividade).
-            Ela não vê pedidos individuais nem dados de clientes, e não inventa números.
-          </p>
-          {!temIA && <div className="aviso" style={{ display: "inline-block", marginTop: "1rem" }}>O chat precisa de uma IA configurada no servidor.</div>}
-          <div className="sugestoes">
-            {sugestoes.map((s) => (
-              <button key={s} onClick={() => enviar(s)} disabled={pensando}>{s}</button>
-            ))}
+        <div className="ola">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/teo.webp" alt="Téo, o copiloto do CD, com o leitor de código de barras na mão" width={168} height={168} />
+          <div>
+            <h2>Oi, eu sou o Téo.</h2>
+            <p>
+              {temIA
+                ? "Cuido da fila com você. Pergunta sobre os cortes, as transportadoras, as marcas ou o último turno."
+                : "Estou fora do ar agora. As outras telas continuam funcionando normalmente."}
+            </p>
+            {temIA && (
+              <div className="atalhos">
+                {sugestoes.map((s) => (
+                  <button key={s} onClick={() => enviar(s)} disabled={pensando}>{s}</button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       ) : (
@@ -79,11 +88,11 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
               <div className="msg usuario" key={i}><div className="balao">{m.texto}</div></div>
             ) : (
               <div className="msg ia" key={i}>
-                <div className="avatar" aria-hidden="true">C</div>
+                <Rosto tamanho={34} />
                 <div className="balao">
-                  <span className="so-leitor">Copiloto: </span>
+                  <span className="so-leitor">Téo: </span>
                   {m.erro ? <div className="erro" style={{ margin: 0 }}>{m.texto}</div> : m.texto}
-                  {m.origem && <div className="origem">{m.origem}</div>}
+                  {m.olhou && <div className="origem">{m.olhou}</div>}
                   {m.aviso && <div className="aviso">{m.aviso}</div>}
                 </div>
               </div>
@@ -91,8 +100,8 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
           )}
           {pensando && (
             <div className="msg ia">
-              <div className="avatar" aria-hidden="true">C</div>
-              <div className="balao digitando" aria-label="O copiloto está consultando os dados"><span /><span /><span /></div>
+              <Rosto tamanho={34} />
+              <div className="balao digitando" aria-label="O Téo está olhando os números"><span /><span /><span /></div>
             </div>
           )}
         </div>
@@ -101,8 +110,9 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
 
       <div className="entrada">
         <form onSubmit={(e) => { e.preventDefault(); enviar(texto); }}>
-          <label htmlFor="pergunta" className="so-leitor">Sua pergunta</label>
-          <textarea id="pergunta" ref={campo} rows={1} maxLength={LIMITE} value={texto} placeholder="Pergunte sobre os dados do dia…"
+          <label htmlFor="pergunta" className="so-leitor">Sua pergunta para o Téo</label>
+          <textarea id="pergunta" ref={campo} rows={1} maxLength={LIMITE} value={texto} placeholder="Escreva para o Téo…"
+            disabled={!temIA}
             onChange={(e) => setTexto(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -110,11 +120,9 @@ export function Chat({ cenario, sugestoes, temIA }: { cenario: Cenario; sugestoe
                 enviar(texto);
               }
             }} />
-          <button className="enviar" type="submit" disabled={pensando || texto.trim().length < 2} aria-label="Enviar pergunta">↑</button>
+          <button className="enviar" type="submit" disabled={pensando || texto.trim().length < 2} aria-label="Enviar">↑</button>
         </form>
-        <div className="rodape-chat">
-          Cada pergunta é respondida a partir dos dados do dia, sem memória da conversa. {texto.length > LIMITE - 60 && `${texto.length}/${LIMITE}`}
-        </div>
+        {texto.length > LIMITE - 60 && <div className="rodape-chat">{texto.length}/{LIMITE}</div>}
       </div>
     </div>
   );

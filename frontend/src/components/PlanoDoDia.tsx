@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Cenario, Plano, Simulacao, Texto } from "@/lib/api";
 import { fmt, urlExcel } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
-import { BotaoCopiar, Erro, Esqueleto, FaixaAgora, Kpi, Secao, TextoIA } from "./Comuns";
+import { BotaoCopiar, Erro, Esqueleto, FaixaAgora, Kpi, Secao, RecadoTeo } from "./Comuns";
 
 const limitar = (n: number, min: number, max: number) => Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
 
@@ -79,16 +79,16 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
           </div>
 
           <div className="duas-colunas">
-            <Secao sobre="Leitura da IA" titulo="Resumo para a liderança"
+            <Secao titulo="Resumo para a liderança"
               acoes={resumo.dados && <BotaoCopiar texto={resumo.dados.texto} />}>
               {resumo.erro && <Erro mensagem={resumo.erro} tentar={resumo.tentar} />}
-              <TextoIA {...resumo.dados} carregando={resumo.carregando} />
+              <RecadoTeo {...resumo.dados} carregando={resumo.carregando} quando={`plano das ${cenario.hora}`} />
               <div className="acoes">
-                <a className="botao" href={urlExcel("plano/excel", cenario)} download>Baixar Excel do plano</a>
+                <a className="botao" href={urlExcel("plano/excel", cenario)} download>Baixar plano em Excel</a>
               </div>
             </Secao>
 
-            <Secao sobre="Cenários" titulo="E se mudar a equipe?">
+            <Secao titulo="E se mudar a equipe?">
               <div className="simulador">
                 <div className="linha">
                   <div>
@@ -119,7 +119,7 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
             </Secao>
           </div>
 
-          <Secao sobre="Cortes de hoje" titulo="Risco por transportadora">
+          <Secao titulo="Risco por transportadora">
             <div className="barras">
               {p.por_corte.map((c) => {
                 const largura = (c.pedidos_na_fila / maxFila) * 100;
@@ -146,7 +146,7 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
             </div>
           </Secao>
 
-          <Secao sobre="Prioridade" titulo="Ordem de separação"
+          <Secao titulo="Ordem de separação"
             acoes={
               <label className="filtro">
                 <input type="checkbox" checked={soRisco} onChange={(e) => setSoRisco(e.target.checked)} />
@@ -175,7 +175,7 @@ export function PlanoDoDia({ cenario, mudar }: { cenario: Cenario; mudar: (c: Ce
               </table>
             </div>
             <div className="origem">
-              Mostrando {fmt.int(p.fila.itens.length)} de {fmt.int(p.fila.total)} pedidos. A lista completa vai no Excel.
+              Primeiros {fmt.int(p.fila.itens.length)} de {fmt.int(p.fila.total)} pedidos. A lista completa está no Excel.
             </div>
           </Secao>
         </div>

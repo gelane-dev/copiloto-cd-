@@ -39,7 +39,8 @@ Render, acrescentando o token do servidor.
 
 Todo número que a IA escreve é conferido contra os fatos que ela recebeu. Se aparecer um número que não está
 lá, a API pede correção uma vez; se persistir, descarta o texto e usa o texto padrão, montado direto dos
-cálculos. A tela sempre informa quem redigiu ("Redigido por Google Gemini" ou "Texto padrão").
+cálculos. Quando a IA não responde, a tela avisa que entrou o resumo padrão. O provedor e o modelo que
+redigiram cada texto vão no campo `origem` da resposta da API, para auditoria.
 
 ## 5. Proteção contra prompt injection
 

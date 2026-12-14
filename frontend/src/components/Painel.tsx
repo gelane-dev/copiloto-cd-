@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import type { Cenario, Status } from "@/lib/api";
-import { fmt } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { Chat } from "./Chat";
 import { PlanoDoDia } from "./PlanoDoDia";
 import { RelatorioTurno } from "./RelatorioTurno";
 
+function diaSemana(iso: string) {
+  const d = new Date(`${iso}T12:00:00`);
+  return d.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+}
+
 const ABAS = [
   { id: "plano", nome: "Plano do dia" },
   { id: "relatorio", nome: "Relatório do turno" },
-  { id: "chat", nome: "Pergunte ao copiloto" },
+  { id: "chat", nome: "Fale com o Téo" },
 ] as const;
 type Aba = (typeof ABAS)[number]["id"];
 
@@ -31,16 +35,9 @@ export function Painel() {
   const s = status.dados;
   return (
     <>
-      <header className="masthead">
+      <header className="topo">
         <div className="miolo">
-          <div className="sobre">Centro de distribuição · operação do dia</div>
-          <h1>Copiloto do CD</h1>
-          <p className="lead">Quem separar primeiro, quantas pessoas faltam e o que contar à liderança.</p>
-          <div className="estado" aria-live="polite">
-            <span>Situação às<b>{cenario.hora}{s ? ` · ${fmt.data(s.data_referencia)}` : ""}</b></span>
-            <span>Dados<b>{s ? (s.dados === "banco" ? "Banco da operação" : "Exemplo fictício") : "…"}</b></span>
-            <span>IA<b>{s ? (s.ia ?? "Texto padrão") : "…"}</b></span>
-          </div>
+          <span className="marca">Copiloto do CD</span>
           <nav className="abas" role="tablist" aria-label="Telas do copiloto">
             {ABAS.map((a, i) => (
               <button
@@ -57,6 +54,9 @@ export function Painel() {
               </button>
             ))}
           </nav>
+          <span className="quando" aria-live="polite">
+            {s ? <>{diaSemana(s.data_referencia)} · </> : null}<b>{cenario.hora}</b>
+          </span>
         </div>
       </header>
 
@@ -74,14 +74,13 @@ export function Painel() {
           {aba === "relatorio" && <RelatorioTurno />}
         </div>
         <div id="painel-chat" role="tabpanel" aria-labelledby="aba-chat" hidden={aba !== "chat"}>
-          <Chat cenario={cenario} sugestoes={s?.perguntas_exemplo ?? []} temIA={!!s?.ia} />
+          <Chat cenario={cenario} sugestoes={s?.perguntas_exemplo ?? []} temIA={s ? !!s.ia : true} />
         </div>
       </main>
 
       <footer className="rodape">
         <div className="miolo">
-          Os números são calculados pelo sistema; a IA só redige o texto e recebe apenas totais agregados, nunca dados
-          de pedidos ou de clientes. Dados de demonstração fictícios.
+          Copiloto do CD · {s?.dados === "banco" ? "dados da operação" : "dados de demonstração"}
         </div>
       </footer>
     </>

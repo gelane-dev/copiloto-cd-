@@ -7,8 +7,9 @@ Apoio ao gestor de um centro de distribuição de moda, em três telas:
   ("e se eu puser mais 2 pessoas?") e um resumo pronto para a liderança.
 - **Relatório do turno** (fim do turno): volumes e % da meta por etapa, pior hora e etapa mais lenta, com
   um texto curto pronto para colar no WhatsApp ou no e-mail.
-- **Pergunte ao copiloto**: um chat em português ("qual marca concentra o maior valor em risco?"),
-  respondido pela IA consultando só totais calculados pelo sistema.
+- **Fale com o Téo**: um chat em português ("qual marca concentra o maior valor em risco?") com o Téo, o
+  agente de IA do CD (personalidade em `backend/copiloto_cd/persona.py`), que consulta só totais calculados
+  pelo sistema.
 
 **Todas as contas são feitas pelo sistema, em Python. A IA só redige o texto.** Todo número que a IA escreve
 precisa existir nos dados que ela recebeu; se não existir, o texto é descartado e entra um texto padrão.

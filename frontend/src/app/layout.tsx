@@ -8,7 +8,7 @@ const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "600"], variab
 
 export const metadata: Metadata = {
   title: "Copiloto do CD",
-  description: "Quem separar primeiro, quantas pessoas faltam e o que contar à liderança.",
+  description: "Plano do dia, relatório do turno e o Téo, copiloto do centro de distribuição.",
   robots: { index: false, follow: false },
 };
 

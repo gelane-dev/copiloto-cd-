@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Relatorio, Texto, Turno } from "@/lib/api";
 import { fmt, urlExcel } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
-import { BotaoCopiar, Erro, Esqueleto, FaixaAgora, Kpi, Secao, TextoIA } from "./Comuns";
+import { BotaoCopiar, Erro, Esqueleto, FaixaAgora, Kpi, Secao, RecadoTeo } from "./Comuns";
 
 export function RelatorioTurno() {
   const turnos = useApi<Turno[]>("relatorio/turnos", {}, 0);
@@ -52,16 +52,16 @@ export function RelatorioTurno() {
           </div>
 
           <div className="duas-colunas">
-            <Secao sobre="Para enviar" titulo="Relatório pronto para o WhatsApp"
+            <Secao titulo="Relatório pronto para o WhatsApp"
               acoes={texto.dados && <BotaoCopiar texto={texto.dados.texto} />}>
               {texto.erro && <Erro mensagem={texto.erro} tentar={texto.tentar} />}
-              <TextoIA {...texto.dados} carregando={texto.carregando} />
+              <RecadoTeo {...texto.dados} carregando={texto.carregando} quando={escolha?.nome.toLowerCase()} />
               <div className="acoes">
-                <a className="botao" href={urlExcel("relatorio/excel", params)} download>Baixar Excel do turno</a>
+                <a className="botao" href={urlExcel("relatorio/excel", params)} download>Baixar turno em Excel</a>
               </div>
             </Secao>
 
-            <Secao sobre="Etapas" titulo="Resultado contra a meta">
+            <Secao titulo="Resultado contra a meta">
               <div className="barras">
                 {r.por_etapa.map((e) => {
                   const escala = Math.max(110, e.pct_meta);
@@ -87,7 +87,7 @@ export function RelatorioTurno() {
             </Secao>
           </div>
 
-          <Secao sobre="Ritmo" titulo="Hora a hora, % da meta">
+          <Secao titulo="Hora a hora, % da meta">
             <div className="colunas" role="img"
               aria-label={`Percentual da meta por hora: ${r.por_hora.map((h) => `${h.hora_fmt} ${fmt.pct(h.pct_meta)}`).join(", ")}`}>
               <div className="linha-meta" style={{ bottom: `${(100 / escalaMax) * 100}%` }}><span>meta 100%</span></div>
