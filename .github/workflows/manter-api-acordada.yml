@@ -1,0 +1,28 @@
+# Mantém a API do Render (plano gratuito) acordada: ela dorme após 15 min sem uso e a primeira
+# chamada depois disso leva até ~50 s. Este workflow chama /api/saude a cada 10 minutos.
+#
+# Configure no GitHub: Settings > Secrets and variables > Actions > Variables > New variable
+#   API_URL = https://<seu-servico>.onrender.com
+# (é uma variável, não um segredo: /api/saude é público e não expõe dados.)
+#
+# Observação: o GitHub pode atrasar execuções agendadas em alguns minutos e desliga o agendamento
+# depois de 60 dias sem commits no repositório. Alternativa: cron-job.org chamando a mesma URL.
+name: Manter API acordada
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: vars.API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chamar /api/saude
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 "${API_URL%/}/api/saude"
