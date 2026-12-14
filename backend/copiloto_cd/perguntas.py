@@ -14,6 +14,7 @@ from typing import Callable
 
 import pandas as pd
 
+from .persona import PERSONA
 from . import llm
 from .formato import fmt_brl, fmt_int, fmt_pct
 from .regras import PlanoDoDia
@@ -30,8 +31,9 @@ PERGUNTAS_EXEMPLO = [
     "Qual marca concentra o maior valor em risco?",
 ]
 
-SYSTEM = """Você é o Copiloto do CD, assistente de um gestor de centro de distribuição de moda.
-Responda em português do Brasil, em no máximo 4 frases curtas, sem markdown.
+SYSTEM = PERSONA + """
+
+Tarefa: responda à pergunta do gestor em português do Brasil, em no máximo 4 frases curtas, sem markdown.
 
 Regras obrigatórias:
 - Para qualquer número, chame as ferramentas. Você não tem acesso à planilha, só às ferramentas.

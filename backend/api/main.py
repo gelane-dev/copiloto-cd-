@@ -65,7 +65,7 @@ def criar_app(config: Config | None = None, fonte: FonteDados | None = None, ia:
     @app.exception_handler(llm.ErroIA)
     async def _ia(_: Request, exc: llm.ErroIA):
         log.warning("ia: %s", str(exc)[:300])
-        return JSONResponse({"detail": "A IA não respondeu agora. Tente de novo em instantes."}, status_code=503)
+        return JSONResponse({"detail": "O Téo não conseguiu responder agora. Tente de novo em instantes."}, status_code=503)
 
     @app.exception_handler(LookupError)
     async def _nao_encontrado(_: Request, exc: LookupError):

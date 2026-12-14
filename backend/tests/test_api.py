@@ -111,7 +111,7 @@ def test_pergunta_rejeita_campos_extras_e_texto_gigante():
 
 def test_chat_sem_ia_avisa():
     r = cliente().post("/api/perguntas", headers=H, json={"pergunta": "Quantos pedidos em risco?"})
-    assert r.status_code == 503 and "sem IA" in r.json()["detail"]
+    assert r.status_code == 503 and "fora do ar" in r.json()["detail"]
 
 
 # ---------- limite de uso e cabeçalhos

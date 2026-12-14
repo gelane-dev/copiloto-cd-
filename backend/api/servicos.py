@@ -199,7 +199,7 @@ class Servico:
         ctx = perguntas.Contexto(plano=p, relatorio=r)
         chamar = llm.chamada_http_ferramentas(prov)
         resp = perguntas.responder(pergunta, ctx, chamar)
-        aviso = _aviso_publico(resp.aviso, "A resposta passou pela checagem de números com ressalvas.")
+        aviso = _aviso_publico(resp.aviso, "Conferi os números, mas vale olhar a tela do plano para confirmar.")
         return {"texto": resp.texto, "consultas": resp.ferramentas_usadas, "aviso": aviso,
                 "ia": f"{prov.nome} · {getattr(chamar, 'modelo_usado', prov.modelo)}"}
 
@@ -223,4 +223,4 @@ def _aviso_publico(aviso: str | None, mensagem: str | None = None) -> str | None
     if not aviso:
         return None
     log.info("aviso da IA: %s", aviso[:300])
-    return mensagem or "A IA não respondeu agora; mostrando o texto padrão, montado a partir dos mesmos números."
+    return mensagem or "Hoje saiu o resumo padrão, com os mesmos números do sistema."

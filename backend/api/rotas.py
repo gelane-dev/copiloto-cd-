@@ -119,4 +119,4 @@ def perguntar(corpo: Pergunta, s: Servico = Depends(servico)) -> dict:
     try:
         return s.perguntar_json(corpo.pergunta, corpo.pessoas, corpo.ritmo, corpo.hora, corpo.data, corpo.turno)
     except PermissionError:
-        raise HTTPException(status_code=503, detail="O chat está sem IA configurada no servidor.") from None
+        raise HTTPException(status_code=503, detail="O Téo está fora do ar agora. Tente de novo mais tarde.") from None

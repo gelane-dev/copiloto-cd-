@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from .persona import PERSONA
 from . import llm
 from .formato import fmt_brl, fmt_int, fmt_num, fmt_pct
 
@@ -21,8 +22,9 @@ REGRAS_NUMEROS = """Regras obrigatórias:
 # Plano do Dia
 # =====================================================================
 
-SYSTEM_PLANO = f"""Você é o Copiloto do CD, assistente de um gestor de centro de distribuição de moda.
-Escreva o resumo do início do turno em português do Brasil, com no máximo 5 frases curtas,
+SYSTEM_PLANO = f"""{PERSONA}
+
+Tarefa: escreva o resumo do início do turno em português do Brasil, com no máximo 5 frases curtas,
 seguido de uma linha começando com "Ação sugerida:" com uma única ação prática.
 Sem markdown, sem títulos, sem listas.
 
@@ -110,8 +112,9 @@ def gerar_resumo(indicadores: dict, por_corte: pd.DataFrame, provedor: llm.Prove
 # Relatório do Turno
 # =====================================================================
 
-SYSTEM_RELATORIO = f"""Você é o Copiloto do CD, assistente de um gestor de centro de distribuição de moda.
-Escreva um relatório curto do turno, em português do Brasil, para o gestor colar no WhatsApp
+SYSTEM_RELATORIO = f"""{PERSONA}
+
+Tarefa: escreva um relatório curto do turno, em português do Brasil, para o gestor colar no WhatsApp
 ou no e-mail da liderança. Formato exato, até 8 linhas:
 
 *Relatório do Turno – <turno> <data>*
@@ -119,7 +122,7 @@ Resultado: <volumes do turno e % da meta geral, uma ou duas frases>
 O que atrasou: <etapa mais lenta e pior hora, com os números dos FATOS>
 Ponto de atenção para o próximo turno: <uma ação prática, coerente com o que atrasou>
 
-Use o tom direto de quem reporta para a liderança. Sem emojis, sem cumprimentos, sem assinatura.
+Este texto vai para a liderança: mantenha o seu jeito direto, mas sem gírias. Sem emojis, sem cumprimentos, sem assinatura.
 
 {REGRAS_NUMEROS}"""
 
