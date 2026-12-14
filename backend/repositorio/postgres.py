@@ -67,6 +67,9 @@ class FontePostgres:
             with psycopg.connect(self._url, connect_timeout=10, application_name="copiloto-api") as conn:
                 conn.read_only = True
                 with conn.cursor() as cur:
+                    # Limite de tempo garantido pela própria API (vale também atrás do pooler do Neon,
+                    # e não depende de ALTER ROLE, que o dono do banco nem sempre pode fazer).
+                    cur.execute("SET LOCAL statement_timeout = '10s'")
                     cur.execute(SQL_OPERACAO)
                     linha = cur.fetchone()
                     if not linha:

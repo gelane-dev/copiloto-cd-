@@ -66,7 +66,9 @@ redigiram cada texto vão no campo `origem` da resposta da API, para auditoria.
 ## 6. Banco com menor privilégio
 
 - A API conecta com o papel `copiloto_api`, que só tem `SELECT`. Se a URL vazar, ninguém apaga nem altera nada.
-- Transações só de leitura e `statement_timeout` de 10 s.
+  O papel é criado por SQL (`scripts.banco criar-papel`), não pelo painel do Neon, cujos papéis entram no
+  grupo `neon_superuser` e poderiam escrever.
+- Transações só de leitura e `statement_timeout` de 10 s, aplicados pela própria API em cada leitura.
 - TLS obrigatório: a API recusa `sslmode=disable/allow/prefer`.
 - Consultas fixas, sem montar SQL com texto do usuário (sem SQL injection).
 - `CHECK` nas tabelas recusa dados fora do formato (status desconhecido, valor negativo, hora fora de 0–23).

@@ -14,23 +14,28 @@ Guarde o resultado num gerenciador de senhas. Ele vai em dois lugares: Render (`
 ## 1. Banco no Neon
 
 1. Em console.neon.tech, crie o projeto `copiloto-cd` na região **AWS US East 2 (Ohio)**.
-2. Em **Roles → New role**, crie `copiloto_api`. O Neon mostra a senha uma vez; guarde.
-3. Em **Connect**, copie a conexão do **dono** (`neondb_owner`). No seu computador:
+2. Em **Connect**, copie a conexão do **dono** (`neondb_owner`). No seu computador (PowerShell):
 
-   ```bash
+   ```powershell
    cd backend
-   set DATABASE_URL_ADMIN=<conexão do dono>        # PowerShell: $env:DATABASE_URL_ADMIN="..."
+   $env:DATABASE_URL_ADMIN = "<conexão do dono>"
+   $env:COPILOTO_API_SENHA = python -c "import secrets; print(secrets.token_urlsafe(36))"
+   python -m scripts.banco criar-papel
    python -m scripts.banco migrar
    python -m scripts.banco carregar-exemplo --data 2026-12-14
    ```
 
-4. Monte a URL da API com o papel só-leitura (a do **Connect** trocando usuário e senha):
-   `postgresql://copiloto_api:<senha>@<host>/neondb?sslmode=require`
+   **Não crie o papel `copiloto_api` pelo painel do Neon:** papéis criados lá entram no grupo
+   `neon_superuser`, que pode escrever em todas as tabelas. Criado por `criar-papel`, ele só recebe o
+   `SELECT` da migração 002.
+
+3. Monte a URL da API com o papel só-leitura (a do **Connect**, trocando usuário e senha):
+   `postgresql://copiloto_api:<COPILOTO_API_SENHA>@<host>/neondb?sslmode=require`
 
 ## 2. API no Render
 
 1. Em dashboard.render.com: **New → Blueprint**, escolha o repositório. O Render lê o `render.yaml`.
-2. Preencha os segredos pedidos: `API_TOKEN`, `DATABASE_URL` (URL só-leitura do passo 1.4) e
+2. Preencha os segredos pedidos: `API_TOKEN`, `DATABASE_URL` (URL só-leitura do passo 1.3) e
    `GEMINI_API_KEY` (e/ou `GROQ_API_KEY`).
 3. Depois do deploy, teste: `https://<seu-servico>.onrender.com/api/saude` → `{"ok":true}`.
 
