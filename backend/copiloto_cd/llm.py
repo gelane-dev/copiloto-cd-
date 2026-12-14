@@ -272,12 +272,16 @@ def _sem_pensamento(texto: str) -> str:
     return re.sub(r"<think>.*?</think>", "", texto or "", flags=re.S).strip()
 
 
-def chamada_http(provedor: Provedor) -> Chamada:
-    """Chamada de texto simples. Depois de usada, `chamar.modelo_usado` diz qual modelo respondeu."""
+def chamada_http(provedor: Provedor, max_tokens: int | None = None) -> Chamada:
+    """Chamada de texto simples. Depois de usada, `chamar.modelo_usado` diz qual modelo respondeu.
+    `max_tokens` corta respostas longas (o chat é curto: menos texto gerado = resposta mais rápida)."""
     estado: dict = {}
 
     def chamar(mensagens: list[dict]) -> str:
-        msg = _postar(provedor, {"messages": mensagens, "temperature": 0.2}, estado)
+        corpo = {"messages": mensagens, "temperature": 0.2}
+        if max_tokens:
+            corpo["max_tokens"] = max_tokens
+        msg = _postar(provedor, corpo, estado)
         chamar.modelo_usado = estado["modelo"]
         return _sem_pensamento(msg.get("content"))
 

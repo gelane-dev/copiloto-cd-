@@ -54,6 +54,12 @@ def montar_fatos(indicadores: dict, por_corte: pd.DataFrame) -> list[str]:
             "Pessoas necessárias para não perder nenhum corte ainda aberto: "
             f"{fmt_int(i['pessoas_necessarias_sem_risco'])}"
         )
+        # A diferença já calculada: a IA não deve fazer conta (a trava de números barraria o texto).
+        diferenca = int(i["pessoas_necessarias_sem_risco"]) - int(i["pessoas_separacao"])
+        if diferenca > 0:
+            fatos.append(f"Pessoas que faltam na separação: {fmt_int(diferenca)}")
+        elif diferenca < 0:
+            fatos.append(f"Pessoas além do necessário na separação: {fmt_int(-diferenca)}")
     for _, r in por_corte.iterrows():
         situacao = "corte encerrado" if r["corte_encerrado"] else f"{fmt_int(r['em_risco'])} em risco"
         fatos.append(

@@ -20,7 +20,8 @@ class DadosOperacao:
     pedidos: pd.DataFrame
     transportadoras: pd.DataFrame
     produtividade: pd.DataFrame
-    origem: str  # "banco" ou "exemplo"
+    origem: str  # "banco", "exemplo" ou "planilha"
+    versao: str = ""  # muda quando os dados mudam: entra na chave dos caches de texto da IA
 
 
 class FonteDados(Protocol):

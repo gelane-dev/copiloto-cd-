@@ -9,6 +9,7 @@ Segurança:
 
 from __future__ import annotations
 
+import hashlib
 import threading
 import time
 from datetime import date
@@ -80,12 +81,16 @@ class FontePostgres:
 
         pedidos["data_hora_pedido"] = pd.to_datetime(pedidos["data_hora_pedido"])
         pedidos["prazo_prometido"] = pd.to_datetime(pedidos["prazo_prometido"])
+        h = hashlib.sha256(str(data_ref).encode())
+        for df in (pedidos, transportadoras, produtividade):
+            h.update(pd.util.hash_pandas_object(df, index=False).values.tobytes())
         return DadosOperacao(
             data_referencia=data_ref,
             pedidos=pedidos,
             transportadoras=transportadoras,
             produtividade=dados.normalizar_produtividade(produtividade),
             origem="banco",
+            versao="banco-" + h.hexdigest()[:16],
         )
 
 

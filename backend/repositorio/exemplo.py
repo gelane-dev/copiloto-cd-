@@ -25,4 +25,5 @@ def _gerar(dia: date) -> DadosOperacao:
         transportadoras=dados.gerar_transportadoras(),
         produtividade=dados.normalizar_produtividade(dados.gerar_produtividade(dia)),
         origem="exemplo",
+        versao=f"exemplo-{dia.isoformat()}",
     )
