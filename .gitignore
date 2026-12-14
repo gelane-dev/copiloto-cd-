@@ -1,6 +1,18 @@
+# Python
 __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Node / Next
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Segredos: nunca vão para o Git (ficam nos painéis do Render, Vercel e Neon)
 .env
-.streamlit/secrets.toml
+.env.*
+!.env.example
+*.pem

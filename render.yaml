@@ -1,0 +1,28 @@
+# Render Blueprint: API do Copiloto do CD (FastAPI).
+# Segredos marcados com sync: false são pedidos no painel do Render na criação; nunca ficam neste arquivo.
+services:
+  - type: web
+    name: copiloto-cd-api
+    runtime: python
+    plan: free
+    region: ohio            # perto do Neon (AWS us-east-2) e do Vercel (cle1)
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --no-server-header
+    healthCheckPath: /api/saude
+    autoDeploy: true
+    envVars:
+      - key: AMBIENTE
+        value: producao
+      - key: API_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: LIMITE_PERGUNTAS_MIN
+        value: "8"
+      - key: LIMITE_GERAL_MIN
+        value: "120"
